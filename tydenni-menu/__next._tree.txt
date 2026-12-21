@@ -1,6 +1,6 @@
-:HL["/jidelna-u-peryho/_next/static/chunks/2wk-lplsp0d0j.css","style"]
+:HL["/jidelna-u-peryho/_next/static/chunks/0t7iywk3b_57y.css","style"]
 :HC["/",""]
 :HL["/jidelna-u-peryho/images/walk-1-vstup.jpg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"tydenni-menu","h":96,"c":"$Q2"}]]
-0:{"b":"dhhR9gFD4FRwu_GNatG1l","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"wSjUFrJComm2yCsUFj-1r","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
