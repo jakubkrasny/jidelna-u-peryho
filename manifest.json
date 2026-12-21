@@ -3,8 +3,8 @@
   "short_name": "PERY OS",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#070B18",
-  "theme_color": "#070B18",
+  "background_color": "#F8F6F1",
+  "theme_color": "#2A2723",
   "lang": "cs",
   "icons": [
     {
