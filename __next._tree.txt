@@ -1,0 +1,5 @@
+:HL["/jidelna-u-peryho/_next/static/chunks/01-u1_2pafqxr.css","style"]
+:HC["/",""]
+:HL["/jidelna-u-peryho/images/walk-1-vstup.jpg","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"UWa0dLL1UIqp5aEMOkCX7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
