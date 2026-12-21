@@ -1,0 +1,17 @@
+{
+  "name": "PERY OS • U Peryho",
+  "short_name": "PERY OS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#070B18",
+  "theme_color": "#070B18",
+  "lang": "cs",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
