@@ -6,4 +6,4 @@
 :HL["/jidelna-u-peryho/brand/mark.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"ohodnotte","h":64,"c":"$Q2"}]]
-0:{"b":"k7wO_Wl7Hyhf3lrl0_4iA","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"5SaqU3S-nMwgpoivavo6f","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
