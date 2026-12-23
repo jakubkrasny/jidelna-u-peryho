@@ -1,6 +1,6 @@
 :HL["/jidelna-u-peryho/_next/static/chunks/2fycetp5hdw5v.css","style"]
-:HL["/jidelna-u-peryho/_next/static/chunks/36l00y8lsokqf.css","style"]
+:HL["/jidelna-u-peryho/_next/static/chunks/1z7o-8kpefqqh.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"tydenni-menu","h":64,"c":"$Q2"}]]
-0:{"b":"zPW_qTQP0fvWDdGAMbZBx","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"QM4afYEexflH8dLLFpLbp","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
