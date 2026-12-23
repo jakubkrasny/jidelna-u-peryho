@@ -2,4 +2,4 @@
 :HL["/jidelna-u-peryho/_next/static/chunks/0g_f_p9fyctv6.css","style"]
 :HC["/",""]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"UX4YpmHVo-tledV9aVlib","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"GhFi7yPSHVYz7ieixLeCa","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
