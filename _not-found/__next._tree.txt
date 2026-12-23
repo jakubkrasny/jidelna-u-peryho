@@ -1,5 +1,5 @@
-:HL["/jidelna-u-peryho/_next/static/chunks/2ybfbscw3baqk.css","style"]
+:HL["/jidelna-u-peryho/_next/static/chunks/1m9bxneq6l4k3.css","style"]
 :HL["/jidelna-u-peryho/images/walk-1-vstup.jpg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"rg6r6FH0qAgsvHn7KuTsT","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"MxxofjGgBOUFFqoQnAizI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
