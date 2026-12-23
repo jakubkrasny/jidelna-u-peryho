@@ -1,4 +1,5 @@
 {
   "sheetsWebhook": "",
-  "loyalty": true
+  "loyalty": false,
+  "reopen": ""
 }
