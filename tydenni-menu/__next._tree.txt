@@ -3,4 +3,4 @@
 :HL["/jidelna-u-peryho/images/walk-1-vstup.jpg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"tydenni-menu","h":96,"c":"$Q2"}]]
-0:{"b":"xQ3afPX8rqVzkjNvLspXE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"dTufo41qFgcMHsT3ErfT6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
