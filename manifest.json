@@ -1,17 +1,23 @@
 {
-  "name": "PERY OS • U Peryho",
-  "short_name": "PERY OS",
-  "start_url": ".",
+  "id": "/jidelna-u-peryho/",
+  "name": "Jídelna U Peryho – Denní menu",
+  "short_name": "U Peryho",
+  "description": "Denní menu a objednávka oběda z jídelny na Pávovské v Jihlavě.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#F8F6F1",
+  "orientation": "portrait",
+  "background_color": "#0B0A08",
   "theme_color": "#2A2723",
   "lang": "cs",
+  "categories": ["food"],
   "icons": [
-    {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Objednat oběd", "url": "./#objednavka", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Týdenní menu", "url": "./tydenni-menu/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

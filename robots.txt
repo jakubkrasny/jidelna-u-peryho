@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://jakubkrasny.cz/jidelna-u-peryho/sitemap.xml
