@@ -1,8 +1,6 @@
 :HL["/jidelna-u-peryho/_next/static/chunks/2fycetp5hdw5v.css","style"]
-:HL["/jidelna-u-peryho/_next/static/chunks/2jgoyylv9mcye.css","style"]
+:HL["/jidelna-u-peryho/_next/static/chunks/0g_f_p9fyctv6.css","style"]
 :HC["/",""]
-:HL["/jidelna-u-peryho/images/film/still-1-p.avif","image",{"type":"image/avif","fetchPriority":"high","media":"(max-aspect-ratio: 95/100)"}]
-:HL["/jidelna-u-peryho/images/film/still-1-l.avif","image",{"type":"image/avif","fetchPriority":"high","media":"(min-aspect-ratio: 951/1000)"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"tydenni-menu","h":64,"c":"$Q2"}]]
-0:{"b":"yRlDjNjQejhCH7QYF1GfN","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"UX4YpmHVo-tledV9aVlib","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
