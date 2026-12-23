@@ -4,4 +4,4 @@
 :HL["/jidelna-u-peryho/images/film/still-1-p.avif","image",{"type":"image/avif","fetchPriority":"high","media":"(max-aspect-ratio: 95/100)"}]
 :HL["/jidelna-u-peryho/images/film/still-1-l.avif","image",{"type":"image/avif","fetchPriority":"high","media":"(min-aspect-ratio: 951/1000)"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"XzYU4WrIZ1VkC81jGQGLT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"hvxv8x9kjjvo9kLyWdTld","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
