@@ -1,5 +1,5 @@
 /* Web U Peryho z plochy telefonu. Lístek se vždy bere čerstvý ze sítě, uložená kopie jen bez signálu. */
-const CACHE = "peryho-20261223204430";
+const CACHE = "peryho-20261223204802";
 const ROOT = new URL("./", self.location).pathname;
 const CORE = ["", "tydenni-menu/", "brand/mark.svg", "icons/icon-192.png"].map((path) => ROOT + path);
 
