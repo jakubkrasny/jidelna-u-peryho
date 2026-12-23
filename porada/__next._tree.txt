@@ -1,8 +1,8 @@
 :HL["/jidelna-u-peryho/_next/static/chunks/2fycetp5hdw5v.css","style"]
-:HL["/jidelna-u-peryho/_next/static/chunks/15zadr7rs27l7.css","style"]
+:HL["/jidelna-u-peryho/_next/static/chunks/219wmh17tan20.css","style"]
 :HC["/",""]
 :HL["/jidelna-u-peryho/images/film/still-1-p.avif","image",{"type":"image/avif","fetchPriority":"high","media":"(max-aspect-ratio: 95/100)"}]
 :HL["/jidelna-u-peryho/images/film/still-1-l.avif","image",{"type":"image/avif","fetchPriority":"high","media":"(min-aspect-ratio: 951/1000)"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"porada","h":64,"c":"$Q2"}]]
-0:{"b":"5SaqU3S-nMwgpoivavo6f","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"0j37OgtHfF5VUF58NVtAa","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
