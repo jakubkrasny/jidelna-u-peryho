@@ -1,8 +1,8 @@
 :HL["/jidelna-u-peryho/_next/static/chunks/0tnxnwl2ce-1w.css","style"]
-:HL["/jidelna-u-peryho/_next/static/chunks/1cumd1i4g5rvi.css","style"]
+:HL["/jidelna-u-peryho/_next/static/chunks/367895i61wk9l.css","style"]
 :HC["/",""]
 :HL["/jidelna-u-peryho/_next/static/chunks/2hs4ceb6zijam.css","style"]
 :HL["/jidelna-u-peryho/brand/mark.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"firma","h":96,"c":"$Q2"}]]
-0:{"b":"oBU5pWI3t0eoalo3L4XkQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"nPf9qvJukN7eVr8hlziql","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
