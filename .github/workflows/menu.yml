@@ -1,4 +1,4 @@
-# Menu z Hanušova Webnode na web. Přečte stránku s menu, zkontroluje ji a uloží menu.json. Do Webnode nic nezapisuje.
+# Menu z Hanušova Webnode na web. Přečte stránku s menu, zkontroluje ji a uloží menu.json a tydenni-menu.pdf. Do Webnode nic nezapisuje.
 # Vypnout: na GitHubu Actions, Menu z Webnode, tři tečky, Disable workflow.
 name: Menu z Webnode
 
@@ -29,6 +29,7 @@ jobs:
         with:
           sparse-checkout: |
             /menu.json
+            /tydenni-menu.pdf
             /.github/
           sparse-checkout-cone-mode: false
 
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "Menu robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add menu.json
+          git add menu.json tydenni-menu.pdf
           git commit -qm "$ZPRAVA"
           git push -q || { git pull -q --rebase && git push -q; }
 
