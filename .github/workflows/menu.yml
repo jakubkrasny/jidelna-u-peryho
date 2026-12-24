@@ -1,0 +1,64 @@
+# Menu z Hanušova Webnode na web. Přečte stránku s menu, zkontroluje ji a uloží menu.json. Do Webnode nic nezapisuje.
+# Vypnout: na GitHubu Actions, Menu z Webnode, tři tečky, Disable workflow.
+name: Menu z Webnode
+
+on:
+  schedule:
+    # Časy jsou v UTC, v Jihlavě je to o hodinu víc a v létě o dvě. Minuty mimo celou hodinu, tam GitHub nejmíň zdržuje.
+    - cron: "7,37 4-8 * * 1-5"
+    - cron: "17 10,12,14,16,18,20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: menu
+  cancel-in-progress: false
+
+jobs:
+  menu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /menu.json
+            /.github/
+          sparse-checkout-cone-mode: false
+
+      - name: Přečíst Webnode
+        id: menu
+        run: node .github/menu-robot.cjs menu.json
+
+      - name: Uložit
+        if: steps.menu.outputs.zmena == 'ano'
+        env:
+          ZPRAVA: ${{ steps.menu.outputs.zprava }}
+        run: |
+          git config user.name "Menu robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add menu.json
+          git commit -qm "$ZPRAVA"
+          git push -q || { git pull -q --rebase && git push -q; }
+
+      # Změnu od robota GitHub Pages samy nezveřejní, je potřeba o to říct.
+      - name: Zveřejnit
+        if: steps.menu.outputs.zmena == 'ano'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      # Schválně skončí chybou: GitHub tím pošle Jakubovi e-mail. Stejnou věc hlásí jen jednou.
+      - name: Ohlásit, co nešlo přečíst
+        if: steps.menu.outputs.hlaseni != ''
+        env:
+          HLASENI: ${{ steps.menu.outputs.hlaseni }}
+        run: |
+          echo "::error::$HLASENI"
+          exit 1
