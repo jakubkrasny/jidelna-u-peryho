@@ -1,7 +1,7 @@
 /* Web U Peryho z plochy telefonu. Lístek se vždy bere čerstvý ze sítě, uložená kopie jen bez signálu. */
-const CACHE = "peryho-20261223233314";
+const CACHE = "peryho-20261224011651";
 const ROOT = new URL("./", self.location).pathname;
-const CORE = ["", "tydenni-menu/", "brand/mark.svg", "icons/icon-192.png"].map((path) => ROOT + path);
+const CORE = ["", "tydenni-menu/", "firma/", "brand/mark.svg", "icons/icon-192.png"].map((path) => ROOT + path);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -9,7 +9,7 @@ self.addEventListener("install", (event) => {
       const cache = await caches.open(CACHE);
       await cache.addAll(CORE);
       // Styly, písmo a skripty stránky, aby se bez signálu otevřela celá hned napoprvé.
-      const pages = await Promise.all([ROOT, ROOT + "tydenni-menu/"].map(async (page) => (await cache.match(page)).text()));
+      const pages = await Promise.all([ROOT, ROOT + "tydenni-menu/", ROOT + "firma/"].map(async (page) => (await cache.match(page)).text()));
       const files = [...new Set(pages.flatMap((html) => [...html.matchAll(/(?:href|src)="([^"]*\/_next\/static\/[^"]+)"/g)].map((match) => match[1])))];
       await Promise.allSettled(files.map((file) => cache.add(file)));
       await self.skipWaiting();

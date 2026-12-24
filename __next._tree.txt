@@ -1,4 +1,4 @@
-:HL["/jidelna-u-peryho/_next/static/chunks/3e47nmr0-6iah.css","style"]
+:HL["/jidelna-u-peryho/_next/static/chunks/3z85-s1ubu3-g.css","style"]
 :HC["/",""]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"pFxEABDFO90lLIZAJY-_l","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"ryc5Z-OQF5hR2NoFVkKDG","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

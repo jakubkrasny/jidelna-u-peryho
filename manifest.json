@@ -18,6 +18,7 @@
   ],
   "shortcuts": [
     { "name": "Objednat oběd", "url": "./#objednavka", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Obědy do firmy", "url": "./firma/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Týdenní menu", "url": "./tydenni-menu/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
