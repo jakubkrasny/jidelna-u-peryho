@@ -1,0 +1,72 @@
+/* Doplňky v31: čitelnost, stabilní průchod, světlá Správa, oddělené údaje. */
+#pery-freshness {
+  margin: 10px 16px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff6c2;
+  color: #2a2723;
+  font-weight: 650;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.fly__still img {
+  filter: none !important;
+  transform: none !important;
+}
+.fly__pin {
+  height: 100svh !important;
+}
+.fly__text {
+  bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+}
+@media (max-width: 767px) {
+  .fly__still img,
+  .fly canvas,
+  .fly__flat {
+    object-position: 68% 50% !important;
+  }
+}
+
+html.in-walk .dock {
+  visibility: hidden !important;
+  transform: translateY(180%) !important;
+  pointer-events: none !important;
+}
+
+.hq label.hq-check:has(input[type="checkbox"]) {
+  display: none !important;
+}
+.hq[data-theme="dark"] {
+  --y: #f7d417;
+  --ink: #2a2723;
+  --bg: #efece7;
+  --card: #fff;
+  --soft: #665f57;
+  --line: #d9d5ce;
+  --fill: #f3f1ed;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+.hq-check:has(input[type="checkbox"]) {
+  /* Tmavý režim do kuchyně schováme — Správa zůstává ve světlé značce. */
+}
+label.hq-check:has(> input[onchange]),
+.hq label:has(input[type="checkbox"]) {
+}
+.hq .hq-check input[type="checkbox"] {
+}
+#pery-hide-dark {
+  display: none !important;
+}
+
+.note .count button,
+.note .count__add {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.day-closed,
+.board__days.is-closed {
+  opacity: 1;
+}
