@@ -4,13 +4,12 @@ name: Menu z Webnode
 
 on:
   schedule:
-    # Časy jsou v UTC, v Jihlavě je to o hodinu víc a v létě o dvě. Minuty mimo celou hodinu, tam GitHub nejmíň zdržuje.
     - cron: "7,37 4-8 * * 1-5"
     - cron: "17 10,12,14,16,18,20 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/**"]
+    paths: [".github/**", "src/menu/**"]
 
 permissions:
   contents: write
@@ -23,19 +22,23 @@ concurrency:
 jobs:
   menu:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-node@v4
         with:
-          sparse-checkout: |
-            /menu.json
-            /tydenni-menu.pdf
-            /.github/
-          sparse-checkout-cone-mode: false
+          node-version: "22"
+
+      - name: Závislosti
+        run: npm install pdf-lib @pdf-lib/fontkit --no-fund --no-audit
+
+      - name: Testy parseru
+        run: node --test tests/parse.test.mjs
 
       - name: Přečíst Webnode
         id: menu
-        run: node .github/menu-robot.cjs menu.json
+        run: node src/menu/robot.mjs menu.json
 
       - name: Uložit
         if: steps.menu.outputs.zmena == 'ano'
@@ -48,14 +51,12 @@ jobs:
           git commit -qm "$ZPRAVA"
           git push -q || { git pull -q --rebase && git push -q; }
 
-      # Změnu od robota GitHub Pages samy nezveřejní, je potřeba o to říct.
       - name: Zveřejnit
         if: steps.menu.outputs.zmena == 'ano'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
 
-      # Schválně skončí chybou: GitHub tím pošle Jakubovi e-mail. Stejnou věc hlásí jen jednou.
       - name: Ohlásit, co nešlo přečíst
         if: steps.menu.outputs.hlaseni != ''
         env:
