@@ -1,5 +1,5 @@
 /* Web U Peryho. Menu a stránky zůstanou použitelné i bez signálu. */
-const CACHE = "peryho-20261228-v31";
+const CACHE = "peryho-20261229130000";
 const ROOT = new URL("./", self.location).pathname;
 
 self.addEventListener("install", (event) => {

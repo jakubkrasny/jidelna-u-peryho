@@ -2,7 +2,7 @@
 
 Statický web pro GitHub Pages: https://jakubkrasny.cz/jidelna-u-peryho/
 
-v39 staví na ověřeném zdroji v38 a na oříznutém filmu v37: průchod končí u tácu, hned pod ním je skutečná fotka kuchyně. Film se ořízne `node scripts/trim-film.mjs`. Testy: `npm test`.
+v40 staví na v39: film `walk-p.bin` / `walk-l.bin` jde s `?v=40`. Na začátku průchodu se skleněné dveře otevírají bez dvojitých hran. Na konci průchodu plátno odjede s pinem a pod ním přijede skutečná fotka kuchyně. Dock se během průchodu schová a po něm se zase ukáže. Popisek o AI u průchodu na stránce není. Testy: `npm test`.
 
 Menu z Webnode bere robot v `.github/menu-robot.cjs`. Ceny jsou vždy 160 Kč menu a 180 Kč gril. Středa 6. 1. patří do roku 2027.
 
