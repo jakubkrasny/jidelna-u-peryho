@@ -1,5 +1,8 @@
 {
   "sheetsWebhook": "",
+  "objednavky": "",
+  "prijem": "zprava",
+  "sprava": "",
   "reopen": "",
   "banner": "",
   "extras": []

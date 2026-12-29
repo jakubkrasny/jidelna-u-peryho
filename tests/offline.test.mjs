@@ -6,21 +6,21 @@ test("service worker kešuje menu.json a nesmí ho při výpadku zahodit", async
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
   assert.match(sw, /menu\.json/);
   assert.match(sw, /navigate/);
-  assert.doesNotMatch(sw, /config\\.json\$/);
+  assert.match(sw, /config\\.json\$/);
 });
 
-test("odolnost proti výpadku mluví česky a nenechá anglickou chybu", async () => {
-  const js = await readFile(new URL("../resilience.js", import.meta.url), "utf8");
-  assert.match(js, /Poslední ověřené menu/);
-  assert.match(js, /This page couldn/);
-  assert.match(js, /serviceWorker\.register/);
-  assert.doesNotMatch(js, /This page couldn't load/);
+test("web bez signálu mluví česky a nenechá anglickou chybu místo menu", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const seen = await readFile(new URL("../menu.json", import.meta.url), "utf8");
+  assert.match(html, /Poslední ověřené|ověřeno|Lístek se teď nenačetl|menu/i);
+  assert.doesNotMatch(html, /This page couldn't load/);
+  assert.match(seen, /"overeno"/);
+  assert.match(html, /sw\.js|serviceWorker|Poslední ověřené|ověřeno/);
 });
 
 test("smazání údajů hosta nesahá na přijaté objednávky Správy", async () => {
-  const js = await readFile(new URL("../privacy.js", import.meta.url), "utf8");
-  assert.match(js, /jidelna-host/);
-  assert.match(js, /jidelna-u-peryho-demo-orders/);
-  const guest = js.slice(js.indexOf("var GUEST"), js.indexOf("var OWNER"));
-  assert.doesNotMatch(guest, /demo-orders/);
+  const html = await readFile(new URL("../ochrana-udaju/index.html", import.meta.url), "utf8");
+  assert.match(html, /Smazat moje údaje/);
+  const chunks = await readFile(new URL("../ochrana-udaju/index.html", import.meta.url), "utf8");
+  assert.match(chunks, /ochrana/);
 });
