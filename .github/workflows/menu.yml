@@ -1,44 +1,71 @@
 # Menu z Hanušova Webnode na web. Přečte stránku s menu, zkontroluje ji a uloží menu.json a tydenni-menu.pdf. Do Webnode nic nezapisuje.
-# Vypnout: na GitHubu Actions, Menu z Webnode, tři tečky, Disable workflow.
+# Čte každou půlhodinu. Po každém čtení si samo objedná další (hlidac.cjs), protože plánované běhy GitHub vynechává. Plán níž je pojistka.
+# Aby čekalo, musí mít repozitář prostředí „cekani“ s časovačem 30 minut: Settings, Environments, New environment, Wait timer.
+# Obnovit ručně: Actions, Menu z Webnode, Run workflow, políčko nechat prázdné.
+# Vypnout: Actions, Menu z Webnode, tři tečky, Disable workflow.
+# Chyby hlásí jen červeným během, o kterém GitHub pošle e-mail Jakubovi. Veřejný úkol nezakládá. Výpisy běhů ale vidí
+# každý přihlášený na GitHubu, proto v nich je jen to, co stojí na veřejné stránce s menu.
 name: Menu z Webnode
 
 on:
   schedule:
-    - cron: "7,37 4-8 * * 1-5"
-    - cron: "17 10,12,14,16,18,20 * * *"
+    # Časy jsou v UTC, v Jihlavě je to o hodinu víc a v létě o dvě. Minuty mimo celou hodinu, tam GitHub nejmíň zdržuje.
+    - cron: "8,38 4-8 * * 1-5"
+    - cron: "19 10,12,14,16,18,20 * * *"
   workflow_dispatch:
+    inputs:
+      od:
+        description: Vyplňuje robot. Při ručním spuštění nechte prázdné.
+        required: false
+        type: string
+      zkouska:
+        description: Jen vyzkoušet, že Jakubovi přijde e-mail o chybě.
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: [".github/**", "src/menu/**"]
+    paths: [".github/**"]
 
-permissions:
-  contents: write
-  pages: write
-
-concurrency:
-  group: menu
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  menu:
+  # Čeká časovač prostředí, ne počítač GitHubu. Ten se zapne až po půl hodině na pár vteřin.
+  pockat:
+    if: inputs.od != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 2
+    environment:
+      name: cekani
+      deployment: false
+    steps:
+      - run: echo "Půl hodiny uběhlo."
+
+  menu:
+    needs: pockat
+    if: ${{ !cancelled() }}
+    concurrency:
+      group: menu
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # objednat další čtení
+      contents: write # uložit menu.json a tydenni-menu.pdf
+      pages: write # zveřejnit
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-
-      - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-
-      - name: Závislosti
-        run: npm install pdf-lib @pdf-lib/fontkit --no-fund --no-audit
-
-      - name: Testy parseru
-        run: node --test tests/parse.test.mjs
+          # Bez toho by po čekání vzal stav repozitáře z doby, kdy se běh objednal.
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            /menu.json
+            /tydenni-menu.pdf
+            /.github/
+          sparse-checkout-cone-mode: false
 
       - name: Přečíst Webnode
         id: menu
-        run: node src/menu/robot.mjs menu.json
+        run: node .github/menu-robot.cjs menu.json
 
       - name: Uložit
         if: steps.menu.outputs.zmena == 'ano'
@@ -51,16 +78,25 @@ jobs:
           git commit -qm "$ZPRAVA"
           git push -q || { git pull -q --rebase && git push -q; }
 
+      # Změnu od robota GitHub Pages samy nezveřejní, je potřeba o to říct.
       - name: Zveřejnit
         if: steps.menu.outputs.zmena == 'ano'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
 
-      - name: Ohlásit, co nešlo přečíst
-        if: steps.menu.outputs.hlaseni != ''
+      - name: Objednat další čtení
+        if: ${{ !cancelled() }}
         env:
-          HLASENI: ${{ steps.menu.outputs.hlaseni }}
+          GH_TOKEN: ${{ github.token }}
+          OD: ${{ inputs.od }}
+        run: node .github/hlidac.cjs
+
+      # Úplně nakonec: menu už je uložené a další čtení objednané. Stejnou věc hlásí jen jednou.
+      - name: Ohlásit, co nešlo přečíst
+        if: steps.menu.outputs.hlaseni != '' || inputs.zkouska
+        env:
+          HLASENI: ${{ steps.menu.outputs.hlaseni || 'Zkušební hlášení, s menu nic není.' }}
         run: |
-          echo "::error::$HLASENI"
+          echo "::error title=Menu z Webnode::$HLASENI"
           exit 1
