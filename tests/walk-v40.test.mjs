@@ -1,0 +1,47 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+test("průchod nemá popisek o AI a konec hlídá walk-end", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../_next/static/chunks/2-d5lpzh3gm4i.css", import.meta.url), "utf8");
+  const page = await readFile(new URL("../_next/static/chunks/04k6p1iqkkq3u.js", import.meta.url), "utf8");
+  const film = await readFile(new URL("../_next/static/chunks/11rp2utwovsed.js", import.meta.url), "utf8");
+  const flat = await readFile(new URL("../_next/static/chunks/0c9knvc-sfd73.js", import.meta.url), "utf8");
+  const boot = await readFile(new URL("../_next/static/chunks/27x7bf_ljtxi9.js", import.meta.url), "utf8");
+  const endJs = await readFile(new URL("../walk-end.js", import.meta.url), "utf8");
+
+  assert.doesNotMatch(html, /fly__note/);
+  assert.doesNotMatch(html, /Průchod z našich fotek vytvořila AI/);
+  assert.doesNotMatch(html, /vytvořila AI/);
+  assert.doesNotMatch(html, /z našich fotek/);
+  assert.doesNotMatch(css, /fly__note/);
+  assert.doesNotMatch(page, /fly__note/);
+  assert.doesNotMatch(page, /vytvořila AI/);
+  assert.doesNotMatch(page, /z našich fotek/);
+  assert.match(html, /walk-end\.js\?v=40/);
+  assert.match(html, /walk-end\.css\?v=40/);
+  assert.match(endJs, /clipPath/);
+  assert.doesNotMatch(endJs, /translate3d/);
+  assert.match(film, /uDoor/);
+  assert.match(film, /rawFlow/);
+  assert.match(film, /sampA/);
+  assert.match(film, /one=uT<\.5\?ca:cb/);
+  assert.match(film, /c=mix\(blended,one,uDoor\)/);
+  assert.doesNotMatch(film, /doorW=mix\(agreeW,near,disagree\)/);
+  assert.doesNotMatch(film, /pick=step\(\.5,uT\)/);
+  assert.match(film, /Qd&&Qs&&\(G=1\)/);
+  assert.match(film, /uPower\.value=t\[u\]/);
+  assert.doesNotMatch(film, /uPower\.value=Qd\?t\[u\]\*\.18:t\[u\]/);
+  assert.match(film, /cap=mix\(1\.,\.028,uDoor\)/);
+  assert.match(film, /u<=85:u<=60/);
+  assert.match(film, /z\.upload\(Qd\?3:1\)/);
+  assert.match(film, /z=x\(12,4\)/);
+  assert.doesNotMatch(film, /Qd&&\(!z\.at\.has\(u\)/);
+  assert.match(flat, /l<1\?b<=85:b<=60/);
+  assert.match(flat, /e<\.5\?p\(f,1-e\+e\*o\.s/);
+  assert.doesNotMatch(flat, /\(e-\.32\)\/\.36/);
+  assert.doesNotMatch(flat, /\(e-\.46\)\/\.08/);
+  assert.match(boot, /walk-\$\{b\?"p\.bin\?v=40":"l\.bin\?v=40"\}/);
+  assert.doesNotMatch(boot, /v=39/);
+});

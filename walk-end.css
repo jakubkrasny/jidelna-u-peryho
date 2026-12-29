@@ -1,0 +1,35 @@
+/* v40: film odjede s pinem, dock během průchodu zmizí. */
+canvas.scene {
+  will-change: clip-path;
+}
+
+@media (max-width: 767px) {
+  .dock {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.3s,
+      opacity 0.3s;
+  }
+
+  html.in-walk .dock {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    transform: translateY(180%) !important;
+    pointer-events: none !important;
+  }
+
+  html.after-walk:not(.dock-busy):not(.asks):not(.to-ticket) .dock,
+  html.after-walk:not(.dock-busy):not(.asks):not(.to-ticket) .dock.is-away {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.in-walk .dock,
+  html.after-walk .dock {
+    transition: none !important;
+  }
+}
