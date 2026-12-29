@@ -10,6 +10,7 @@ test("průchod nemá popisek o AI a konec hlídá walk-end", async () => {
   const flat = await readFile(new URL("../_next/static/chunks/0c9knvc-sfd73.js", import.meta.url), "utf8");
   const boot = await readFile(new URL("../_next/static/chunks/27x7bf_ljtxi9.js", import.meta.url), "utf8");
   const endJs = await readFile(new URL("../walk-end.js", import.meta.url), "utf8");
+  const endCss = await readFile(new URL("../walk-end.css", import.meta.url), "utf8");
 
   assert.doesNotMatch(html, /fly__note/);
   assert.doesNotMatch(html, /Průchod z našich fotek vytvořila AI/);
@@ -20,7 +21,8 @@ test("průchod nemá popisek o AI a konec hlídá walk-end", async () => {
   assert.doesNotMatch(page, /vytvořila AI/);
   assert.doesNotMatch(page, /z našich fotek/);
   assert.match(html, /walk-end\.js\?v=40/);
-  assert.match(html, /walk-end\.css\?v=40/);
+  assert.match(html, /walk-end\.css\?v=41/);
+  assert.match(endCss, /\.app \.fly\s*\{\s*z-index:\s*2;/);
   assert.match(endJs, /clipPath/);
   assert.doesNotMatch(endJs, /translate3d/);
   assert.match(film, /uDoor/);
