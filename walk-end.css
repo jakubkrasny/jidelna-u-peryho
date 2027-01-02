@@ -1,4 +1,9 @@
-/* v40: film odjede s pinem, dock během průchodu zmizí. */
+/* v40: film odjede s pinem, dock během průchodu zmizí.
+   .fly nad .site, ať při odjezdu pinu na desktopu neprosvítá černé pozadí. */
+.app .fly {
+  z-index: 2;
+}
+
 canvas.scene {
   will-change: clip-path;
 }
